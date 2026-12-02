@@ -14,6 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 
 @Composable
 fun TrackerScreen(
@@ -22,6 +24,7 @@ fun TrackerScreen(
     doneCount: Int,
     onToggle: (String) -> Unit,
     onClear: () -> Unit,
+    onPrayerClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier.padding(16.dp)) {
@@ -33,7 +36,10 @@ fun TrackerScreen(
         Spacer(Modifier.height(16.dp))
 
         prayers.forEach { prayer ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                    .fillMaxWidth()
+                .clickable { onPrayerClick(prayer.name) }) {
                 Checkbox(
                     checked = prayer.name in donePrayers,
                     onCheckedChange = { onToggle(prayer.name) }
@@ -57,6 +63,7 @@ fun TrackerScreenPreview() {
         donePrayers = listOf("Subuh", "Dzuhur"),
         doneCount = 2,
         onToggle = {},
-        onClear = {}
+        onClear = {},
+        onPrayerClick = {}
     )
 }
